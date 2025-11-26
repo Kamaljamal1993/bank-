@@ -1,14 +1,40 @@
 package az.orient.bank.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import az.orient.bank.dto.request.ReqCustomer;
+import az.orient.bank.dto.response.RespCustomer;
+import az.orient.bank.dto.response.Response;
+import az.orient.bank.entity.Customer;
+import az.orient.bank.service.CustomerService;
+import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
+@RequestMapping("/customer")
+@RequiredArgsConstructor
 public class CustomerController {
 
-    @GetMapping("/test")
-    public void test() {
-        System.out.println("success");
+
+    private final CustomerService customerService;
+
+    @GetMapping("/list")
+    public Response<List<RespCustomer>> getCustomerList() {
+        return customerService.getCustomerList();
     }
+
+
+    @GetMapping("/byId/{id}")
+    public Response<RespCustomer> getCustomerById(@PathVariable("id") Long customerId) {
+        return customerService.getCustomerById(customerId);
+    }
+
+
+    @PostMapping("/create")
+    public Response<RespCustomer> createCustomer(@RequestBody ReqCustomer reqCustomer) {
+        return customerService.createCustomer(reqCustomer);
+    }
+
 
 }
