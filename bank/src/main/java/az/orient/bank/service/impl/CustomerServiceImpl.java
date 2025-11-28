@@ -165,7 +165,7 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
 
-    private RespCustomer convert(Customer customer) {
+    public RespCustomer convert(Customer customer) {
         DateFormat df = new SimpleDateFormat("yyyy-MM-dd");
         return RespCustomer.builder()
                 .id(customer.getId())
