@@ -14,4 +14,8 @@ public interface CustomerService {
     Response<RespCustomer> getCustomerById(Long customerId);
 
     Response<RespCustomer> createCustomer(ReqCustomer reqCustomer);
+
+    Response<RespCustomer> updateCustomer(ReqCustomer reqCustomer);
+
+    Response deleteCustomer(Long id);
 }

@@ -37,4 +37,15 @@ public class CustomerController {
     }
 
 
+    @PutMapping("/update")
+    public Response<RespCustomer> updateCustomer(@RequestBody ReqCustomer reqCustomer) {
+        return customerService.updateCustomer(reqCustomer);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public Response deleteCustomer(@PathVariable Long id) {
+        return customerService.deleteCustomer(id);
+    }
+
+
 }

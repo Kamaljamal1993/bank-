@@ -51,7 +51,7 @@ public class CustomerServiceImpl implements CustomerService {
         Response<RespCustomer> response = new Response<>();
         try {
             if (customerId == null) {
-                throw new BankException(ExceptionConstants.INVALID_REQUEST_DATA,"Invalid request data");
+                throw new BankException(ExceptionConstants.INVALID_REQUEST_DATA, "Invalid request data");
             }
             Customer customer = customerRepository.findCustomerByIdAndActive(customerId, EnumStatus.ACTIVE.getValue());
             if (customer == null) {
@@ -77,7 +77,7 @@ public class CustomerServiceImpl implements CustomerService {
             String name = reqCustomer.getName();
             String surname = reqCustomer.getSurname();
             if (name == null || surname == null) {
-                throw new BankException(ExceptionConstants.INVALID_REQUEST_DATA,"Invalid request data");
+                throw new BankException(ExceptionConstants.INVALID_REQUEST_DATA, "Invalid request data");
             }
             Customer customer = Customer.builder()
                     .name(name)
@@ -88,9 +88,72 @@ public class CustomerServiceImpl implements CustomerService {
                     .dob(reqCustomer.getDob())
                     .cif(reqCustomer.getCif())
                     .build();
-           customerRepository.save(customer);
-           response.setT(convert(customer));
-           response.setStatus(RespStatus.success());
+            customerRepository.save(customer);
+            response.setT(convert(customer));
+            response.setStatus(RespStatus.success());
+        } catch (BankException e) {
+            e.printStackTrace();
+            response.setStatus(new RespStatus(e.getCode(), e.getMessage()));
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            response.setStatus(new RespStatus(ExceptionConstants.INTERNAL_EXCEPTION, "Internal exception"));
+        }
+        return response;
+    }
+
+    @Override
+    public Response<RespCustomer> updateCustomer(ReqCustomer reqCustomer) {
+        Response<RespCustomer> response = new Response<>();
+        try {
+            if (reqCustomer == null) {
+                throw new BankException(ExceptionConstants.INVALID_REQUEST_DATA, "Invalid request data");
+            }
+            Long id = reqCustomer.getId();
+            if (id == null) {
+                throw new BankException(ExceptionConstants.INVALID_REQUEST_DATA, "Invalid request data");
+            }
+            Customer customer = customerRepository.findCustomerByIdAndActive(id, EnumStatus.ACTIVE.getValue());
+            if (customer == null) {
+                throw new BankException(ExceptionConstants.CUSTOMER_NOT_FOUND, "Customer not found");
+            }
+            customer = Customer.builder()
+                    .id(reqCustomer.getId())
+                    .name(reqCustomer.getName())
+                    .surname(reqCustomer.getSurname())
+                    .email(reqCustomer.getEmail())
+                    .dob(reqCustomer.getDob())
+                    .pin(reqCustomer.getPin())
+                    .cif(reqCustomer.getCif())
+                    .seria(reqCustomer.getSeria())
+                    .createdDate(customer.getCreatedDate())
+                    .active(customer.getActive())
+                    .build();
+            customerRepository.save(customer);
+            response.setT(convert(customer));
+            response.setStatus(RespStatus.success());
+        } catch (BankException e) {
+            e.printStackTrace();
+            response.setStatus(new RespStatus(e.getCode(), e.getMessage()));
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            response.setStatus(new RespStatus(ExceptionConstants.INTERNAL_EXCEPTION, "Internal exception"));
+        }
+
+        return response;
+    }
+
+    @Override
+    public Response deleteCustomer(Long id) {
+        Response<RespCustomer> response = new Response<>();
+        try{
+
+            Customer customer = customerRepository.findCustomerByIdAndActive(id, EnumStatus.ACTIVE.getValue());
+            if (customer == null) {
+                throw new BankException(ExceptionConstants.CUSTOMER_NOT_FOUND, "Customer not found");
+            }
+            customer.setActive(EnumStatus.DEACTIVE.getValue());
+            response.setStatus(RespStatus.success());
+            customerRepository.save(customer);
         } catch (BankException e) {
             e.printStackTrace();
             response.setStatus(new RespStatus(e.getCode(), e.getMessage()));
@@ -115,5 +178,7 @@ public class CustomerServiceImpl implements CustomerService {
                 .pin(customer.getPin())
                 .build();
     }
+
+
 
 }

@@ -1,4 +1,11 @@
 package az.orient.bank.service;
 
-public interface AccountService {
+import az.orient.bank.dto.response.RespAccount;
+import az.orient.bank.dto.response.Response;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
+
+public interface AccountService{
+    Response<List<RespAccount>> accountList(@RequestParam Long customerId);
 }

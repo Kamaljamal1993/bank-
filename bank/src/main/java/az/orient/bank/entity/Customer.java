@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
 import java.util.Date;
@@ -18,6 +19,7 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 @DynamicInsert
+@DynamicUpdate
 public class Customer {
 
     @Id
@@ -32,9 +34,9 @@ public class Customer {
     private String cif;
     private String email;
     private Date dob;
-    @Column(columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+    @Column(columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP",insertable = false)
     private Date createdDate;
-    @Column(columnDefinition = "INT DEFAULT 1")
+    @Column(columnDefinition = "INT DEFAULT 1", insertable = false)
     private Integer active;
 
 

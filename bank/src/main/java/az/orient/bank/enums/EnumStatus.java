@@ -9,7 +9,6 @@ public enum EnumStatus {
 
     private int value;
 
-
     public int getValue()
     {
         return this.value;

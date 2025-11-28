@@ -9,4 +9,7 @@ public final class ExceptionConstants {
     public static final Integer CUSTOMER_NOT_FOUND = 102;
 
 
+    public static final Integer ACCOUNT_NOT_FOUND = 202;
+
+
 }
