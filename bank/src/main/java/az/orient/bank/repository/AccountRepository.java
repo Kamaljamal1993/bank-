@@ -12,4 +12,5 @@ import java.util.List;
 @Repository
 public interface AccountRepository extends CrudRepository<Account, Long> {
     List<Account>  findAllByCustomerAndActive(Customer customer, Integer active);
+    Account findAccountByIdAndActive(Long id, Integer active);
 }

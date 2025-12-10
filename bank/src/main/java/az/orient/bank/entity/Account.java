@@ -20,7 +20,6 @@ import java.util.Date;
 @DynamicUpdate
 public class Account {
 
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
