@@ -27,6 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -64,7 +65,7 @@ public class TransactionServiceImpl implements TransactionService {
 
 
             if (!reqTransaction.getCurrency().equalsIgnoreCase(account.getCurrency())) {
-                String result = utility.sendGet(apiUrl+currency);
+                String result = utility.sendGet(apiUrl + currency);
                 System.out.println(result);
                 RespCurrency respCurrency = parse(result);
                 if (respCurrency.getResult().equalsIgnoreCase("success")) {
@@ -104,6 +105,43 @@ public class TransactionServiceImpl implements TransactionService {
 
         }
 
+        return response;
+    }
+
+    @Override
+    public Response<List<RespTransaction>> getAllTransaction(Long customerId, Long accountId) {
+        Response<List<RespTransaction>> response = new Response<>();
+        try {
+            Customer customer = customerRepository.findCustomerByIdAndActive(customerId, EnumStatus.ACTIVE.getValue());
+            Account account = accountRepository.findAccountByIdAndActive(accountId, EnumStatus.ACTIVE.getValue());
+            System.out.println(account);
+            if (customer == null) {
+                throw new BankException(ExceptionConstants.CUSTOMER_NOT_FOUND, "Customer not found");
+            }
+            List<Transaction> transactionList1 = null;
+
+            if (accountId != null) {
+                transactionList1 = transactionRepository.findTransactionByCustomerAndDtAccount(customer, account);
+                if (account == null) {
+                    throw new BankException(ExceptionConstants.ACCOUNT_NOT_FOUND, "Account not found");
+                }
+            } else {
+                transactionList1 = transactionRepository.findTransactionByCustomerAndStatus(customer, EnumStatus.ACTIVE.getValue());
+            }
+            List<RespTransaction> respTransactionList = transactionList1
+                    .stream()
+                    .map(this::fillTransaction)
+                    .toList();
+
+            response.setT(respTransactionList);
+            response.setStatus(RespStatus.success());
+        } catch (BankException e) {
+            e.printStackTrace();
+            response.setStatus(new RespStatus(e.getCode(), e.getMessage()));
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            response.setStatus(new RespStatus(ExceptionConstants.INTERNAL_EXCEPTION, "Internal exception"));
+        }
         return response;
     }
 

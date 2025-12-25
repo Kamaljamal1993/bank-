@@ -13,5 +13,7 @@ public final class ExceptionConstants {
 
     public static final Integer NOT_ENOUGH_BALANCE = 203;
 
+    public static final Integer TRANSACTION_NOT_FOUND = 204;
+
 
 }
