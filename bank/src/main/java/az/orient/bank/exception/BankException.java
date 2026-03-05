@@ -5,6 +5,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class BankException extends RuntimeException {
 
+
     private Integer code;
 
     public BankException(String message) {
